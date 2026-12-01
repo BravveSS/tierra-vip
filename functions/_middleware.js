@@ -13,7 +13,7 @@ const LANDING = {
   'grupotierra.net': '/construccion.html',
 };
 
-const PRIVADO = /^\/(portal-backend|\.github|\.claude|netlify|functions|node_modules)(\/|$)|^\/(server\.js|package(-lock)?\.json|README\.md|netlify\.toml|sw-verify\.mjs|\.gitignore|\.env.*)$/i;
+const PRIVADO = /^\/(portal-backend|tools|\.github|\.claude|netlify|functions|node_modules)(\/|$)|^\/(server\.js|package(-lock)?\.json|README\.md|netlify\.toml|sw-verify\.mjs|\.gitignore|\.env.*)$/i;
 
 export async function onRequest(ctx) {
   const url = new URL(ctx.request.url);

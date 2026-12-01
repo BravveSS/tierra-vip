@@ -1023,7 +1023,7 @@ const TIERRA_CONTEXT = {
       ubicacion: 'Mazunte, Oaxaca',
       descripcion: 'Comunidad de yoga y meditación en Mazunte, un lugar pensado para la tranquilidad. Lotes en ladera de selva, con servicios de agua y luz.',
       amenidades: ['Comunidad de yoga y meditación', 'Yoga shala y temazcal', 'Alberca natural', 'Servicios de agua y luz', 'A pasos del centro de Mazunte'],
-      precio: 'Lotes desde ~$464,000 hasta ~$1,300,000 MXN · 11 lotes disponibles.',
+      precio: 'Lotes desde ~$506,000 hasta ~$1,560,000 MXN · 10 lotes disponibles.',
       ideal: 'Quienes buscan tranquilidad, bienestar y vida en comunidad cerca de Mazunte.'
     },
     nabani: {
@@ -1032,7 +1032,7 @@ const TIERRA_CONTEXT = {
       ubicacion: 'Puerto Ángel, Oaxaca',
       descripcion: 'Terrenos frente al mar con vista al océano. Acceso caminando a varias playas (Estacahuite, Aguete y Puerto Ángel) y conexión con Mazunte, Zipolite y Puerto Ángel. Servicios de agua y luz y áreas comunes.',
       amenidades: ['Vista al mar', 'Playas caminando: Estacahuite, Aguete y Puerto Ángel', 'Arquitectura minimalista de autor', 'Beach Club con alberca privada', 'Área de hamaca y de tratamientos', 'Servicios de agua y luz'],
-      precio: 'Lotes desde ~$502,000 hasta ~$1,750,000 MXN · 23 lotes disponibles. Precios accesibles.',
+      precio: 'Lotes desde ~$502,000 hasta ~$1,750,000 MXN · 24 lotes disponibles. Precios accesibles.',
       ideal: 'Quienes quieren vivir frente al mar, con servicios y a pasos de las playas.'
     },
     aldea: {
@@ -1111,7 +1111,7 @@ function aipBuildReply(intent, userMsg) {
     ],
     precio: [
       `Estos son los rangos por proyecto (MXN), con lotes realmente disponibles:\n\n🧘 **Azimut** (Mazunte) — ${p.azimut.precio}\n🌊 **Nabani** (Puerto Ángel) — ${p.nabani.precio}\n💎 **Aldea Tao** (acantilado) — ${p.aldea.precio}\n🌳 **Serena** (bosque) — ${p.serena.precio}\n\n¿De cuál te muestro el mapa de lotes con precio por lote?`,
-      `Hay opciones para cada presupuesto:\n\n• Más accesible: **Azimut** y **Nabani** (desde ~$464,000–$502,000 MXN)\n• Comunidad en bosque: **Serena** (lotes amplios y accesibles)\n• Premium con las mejores vistas: **Aldea Tao** (hasta ~$3,500,000 MXN)\n\nCada landing tiene el mapa de lotes con el precio exacto de cada uno. ¿Cuál te interesa?`
+      `Hay opciones para cada presupuesto:\n\n• Más accesible: **Azimut** y **Nabani** (desde ~$502,000–$506,000 MXN)\n• Comunidad en bosque: **Serena** (lotes amplios y accesibles)\n• Premium con las mejores vistas: **Aldea Tao** (hasta ~$3,500,000 MXN)\n\nCada landing tiene el mapa de lotes con el precio exacto de cada uno. ¿Cuál te interesa?`
     ],
     inversion: [
       'La Costa de Oaxaca es una de las zonas con mayor plusvalía en México — todavía con precios accesibles antes del boom turístico masivo.\n\nNuestros proyectos ofrecen:\n✦ Plusvalía del terreno a largo plazo\n✦ Renta vacacional si construyes (Mazunte/Zipolite son destinos en auge)\n✦ Acompañamiento y respaldo legal completo\n\n¿Buscas invertir para construir, rentar o revender?'
@@ -1599,14 +1599,14 @@ aipGetReply = function(text){
   const _noProj = !/azimut|nabani|aldea|serena|kora/.test(t);
   if (_mar && _barato && _noProj){
     AIP.interests.push('Nabani'); aipLastIntent='nabani'; aipHistory.push({role:'user',text});
-    const r = LL(`Para **terreno con vista al mar y precio accesible**, tu mejor opción es **Nabani** (Puerto Ángel): terrenos frente al mar desde ~$502,000 MXN, con playas caminando y servicios de agua y luz. Hay 23 lotes disponibles.\n\n¿Te muestro el mapa de lotes con el precio de cada uno?`,
+    const r = LL(`Para **terreno con vista al mar y precio accesible**, tu mejor opción es **Nabani** (Puerto Ángel): terrenos frente al mar desde ~$502,000 MXN, con playas caminando y servicios de agua y luz. Hay 24 lotes disponibles.\n\n¿Te muestro el mapa de lotes con el precio de cada uno?`,
                  `For **oceanview land at an accessible price**, your best fit is **Nabani** (Puerto Ángel): oceanfront lots from ~$502,000 MXN, beaches within walking distance, water & power. 23 lots available.\n\nShall I show you the lot map with each price?`);
     aipHistory.push({role:'ai',text:r}); return r;
   }
   if (_barato && _noProj){
     AIP.interests.push('Nabani'); aipLastIntent='precio'; aipHistory.push({role:'user',text});
-    const r = LL(`Los más accesibles del portafolio:\n\n🌊 **Nabani** (frente al mar, Puerto Ángel) — desde ~$502,000 MXN\n🧘 **Azimut** (Mazunte, yoga) — desde ~$464,000 MXN\n🌳 **Serena** (bosque, Mazunte) — lotes amplios y accesibles\n\n¿De cuál te muestro los lotes disponibles con precio?`,
-                 `The most accessible options:\n\n🌊 **Nabani** (oceanfront, Puerto Ángel) — from ~$502,000 MXN\n🧘 **Azimut** (Mazunte, yoga) — from ~$464,000 MXN\n🌳 **Serena** (forest) — large, accessible lots\n\nWhich one's lots would you like to see, with prices?`);
+    const r = LL(`Los más accesibles del portafolio:\n\n🌊 **Nabani** (frente al mar, Puerto Ángel) — desde ~$502,000 MXN\n🧘 **Azimut** (Mazunte, yoga) — desde ~$506,000 MXN\n🌳 **Serena** (bosque, Mazunte) — lotes amplios y accesibles\n\n¿De cuál te muestro los lotes disponibles con precio?`,
+                 `The most accessible options:\n\n🌊 **Nabani** (oceanfront, Puerto Ángel) — from ~$502,000 MXN\n🧘 **Azimut** (Mazunte, yoga) — from ~$506,000 MXN\n🌳 **Serena** (forest) — large, accessible lots\n\nWhich one's lots would you like to see, with prices?`);
     aipHistory.push({role:'ai',text:r}); return r;
   }
   if (_mar && _noProj){
@@ -1617,8 +1617,8 @@ aipGetReply = function(text){
   }
   if (_selva && _noProj && !/^\s*$/.test(t)){
     AIP.interests.push('Azimut'); aipLastIntent='azimut'; aipHistory.push({role:'user',text});
-    const r = LL(`Para naturaleza y tranquilidad: **Azimut** (Mazunte) — comunidad de yoga y meditación, lotes en ladera de selva desde ~$464,000 MXN. Y **Serena** (Mazunte) — vida en el bosque con huerta, lotes amplios y accesibles.\n\n¿Cuál te muestro?`,
-                 `For nature and calm: **Azimut** (Mazunte) — yoga & meditation community, jungle hillside lots from ~$464,000 MXN. And **Serena** (Mazunte) — forest living with an orchard, large accessible lots.\n\nWhich one shall I show you?`);
+    const r = LL(`Para naturaleza y tranquilidad: **Azimut** (Mazunte) — comunidad de yoga y meditación, lotes en ladera de selva desde ~$506,000 MXN. Y **Serena** (Mazunte) — vida en el bosque con huerta, lotes amplios y accesibles.\n\n¿Cuál te muestro?`,
+                 `For nature and calm: **Azimut** (Mazunte) — yoga & meditation community, jungle hillside lots from ~$506,000 MXN. And **Serena** (Mazunte) — forest living with an orchard, large accessible lots.\n\nWhich one shall I show you?`);
     aipHistory.push({role:'ai',text:r}); return r;
   }
   // ── contexto: respuesta directa a "¿qué buscas?" (terreno / casa / depa) ──
@@ -1675,8 +1675,8 @@ aipGetReply = function(text){
   let reply;
   if (isEN && EN_REPLIES[intent]) reply = EN_REPLIES[intent];
   else if (intent === 'general' && aipGeneralStreak > 1)
-    reply = LL('Cuéntame qué buscas y te oriento al toque 🌿\n\n• ¿**Frente al mar**? → Nabani o Aldea Tao\n• ¿**Naturaleza y tranquilidad**? → Azimut o Serena\n• ¿**Lo más accesible**? → desde ~$464,000 MXN\n\nO si prefieres, te paso con un asesor por WhatsApp: +52 958 108 7977.',
-                'Tell me what you are after and I will point you right away 🌿\n\n• **Oceanfront?** → Nabani or Aldea Tao\n• **Nature & calm?** → Azimut or Serena\n• **Most accessible?** → from ~$464,000 MXN\n\nOr I can connect you with an advisor on WhatsApp: +52 958 108 7977.');
+    reply = LL('Cuéntame qué buscas y te oriento al toque 🌿\n\n• ¿**Frente al mar**? → Nabani o Aldea Tao\n• ¿**Naturaleza y tranquilidad**? → Azimut o Serena\n• ¿**Lo más accesible**? → desde ~$506,000 MXN\n\nO si prefieres, te paso con un asesor por WhatsApp: +52 958 108 7977.',
+                'Tell me what you are after and I will point you right away 🌿\n\n• **Oceanfront?** → Nabani or Aldea Tao\n• **Nature & calm?** → Azimut or Serena\n• **Most accessible?** → from ~$506,000 MXN\n\nOr I can connect you with an advisor on WhatsApp: +52 958 108 7977.');
   else reply = aipBuildReply(intent, text);
   aipLastIntent = intent;
   aipHistory.push({ role: 'ai', text: reply });
